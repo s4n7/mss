@@ -1,2 +1,0 @@
-use crate::{errors::EngineResult,models::ValidationResult,units};
-pub fn validate_measurement(value:f64,unit:&str,gestational_days:u16)->EngineResult<ValidationResult>{if !value.is_finite()||value<=0.0{return Err("Measurement must be a finite positive number.".into())}if !(1..=300).contains(&gestational_days){return Err("Gestational day must be between 1 and 300 for structural validation.".into())}Ok(ValidationResult{valid:true,value,unit:units::validate_unit(unit)?,gestational_days,clinical_interpretation:"NOT PROVIDED — validation only"})}

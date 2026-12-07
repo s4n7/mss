@@ -1,7 +1,0 @@
-# Privacy model and limitations
-No patient data is intentionally transmitted by the application. There are no analytics, telemetry, cloud synchronization, remote backups or external authentication calls. Static hosting/CDN can observe ordinary asset requests and network metadata, but patient content is not included. The browser, extensions, OS, malware, screen capture and user-exported files are outside the application's ability to control. Verify built artifacts and dependencies before production use; no software can promise absolute privacy.
-
-Patient data are encrypted with AES-256-GCM and PBKDF2-derived keys. Keys are held in memory only while unlocked and are not stored beside ciphertext. Audit events are encrypted records. Authentication is local-only; there is no central identity, remote account recovery or multi-user authorization. A password/device/browser profile loss may permanently destroy data. Use offline encrypted exports stored securely by the operator.
-
-## Verification limits
-The repository includes a network-guard test helper and unit-level tests, but the build has not been executed in this environment because package installation and Rust toolchain downloads were unavailable. Before deployment, run the full test suite and inspect the browser Network panel with the network guard active while exercising every patient workflow. Confirm the production bundle contains no unexpected third-party requests.

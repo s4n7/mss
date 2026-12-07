@@ -1,5 +1,0 @@
-use crate::errors::EngineResult;
-#[derive(Clone)]pub struct MomInput{pub measured:f64,pub median:f64,pub gestational_days:u16,pub protocol_version:String}
-pub fn raw_marker_median_ratio(measured:f64,median:f64)->EngineResult<f64>{if !measured.is_finite()||measured<=0.0{return Err("Measured concentration must be finite and positive.".into())}if !median.is_finite()||median<=0.0{return Err("Reference median must be finite and positive.".into())}let ratio=measured/median;if !ratio.is_finite(){return Err("Ratio overflow; verify input values.".into())}Ok(ratio)}
-pub fn clinical_mom(_input:MomInput)->EngineResult<f64>{Err("Corrected clinical MoM disabled: validated correction models, population-specific reference data and protocol governance are not configured.".into())}
-#[cfg(test)]mod tests{use super::*;#[test]fn computes_raw_ratio(){assert!((raw_marker_median_ratio(60.0,30.0).unwrap()-2.0).abs()<1e-12)}#[test]fn rejects_zero_median(){assert!(raw_marker_median_ratio(1.0,0.0).is_err())}#[test]fn rejects_nonfinite(){assert!(raw_marker_median_ratio(f64::NAN,1.0).is_err())}}

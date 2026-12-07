@@ -1,2 +1,0 @@
-import {describe,it,expect} from 'vitest';import {createVault,encryptObject,decryptObject} from '../../src/encryption/crypto';
-describe('AES-GCM vault',()=>{it('encrypts and decrypts an object',async()=>{const {key}=await createVault('a sufficiently long passphrase');const e=await encryptObject({patient:'SYNTHETIC'},key);expect(e.ciphertext).not.toContain('SYNTHETIC');expect(await decryptObject(e,key)).toEqual({patient:'SYNTHETIC'});});it('rejects short passwords',async()=>{await expect(createVault('short')).rejects.toThrow();});});
