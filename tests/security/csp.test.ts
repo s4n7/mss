@@ -1,0 +1,2 @@
+import {it,expect} from 'vitest';import {readFileSync} from 'node:fs';import {resolve} from 'node:path';
+it('ships a restrictive same-origin content security policy',()=>{const html=readFileSync(resolve(process.cwd(),'index.html'),'utf8');expect(html).toContain("default-src 'self'");expect(html).toContain("connect-src 'self'");expect(html).toContain("object-src 'none'");expect(html).not.toContain('https://fonts.googleapis.com');});

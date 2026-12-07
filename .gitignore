@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+src/wasm/mscreenr_engine_bg.wasm
+src/wasm/package.json
+*.log
+.env*
+.DS_Store
+
+# Python / Streamlit local files
+__pycache__/
+*.py[cod]
+.streamlit/secrets.toml

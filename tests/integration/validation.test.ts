@@ -1,0 +1,1 @@
+import {it,expect} from 'vitest';import {validateMeasurement} from '../../src/modules/clinical';it('rejects gestational days outside structural bounds',()=>expect(validateMeasurement({name:'PAPP-A',value:1,unit:'IU/L',gestationalDays:0,measuredAt:'x'}).success).toBe(false));

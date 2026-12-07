@@ -1,0 +1,14 @@
+[package]
+name = "mscreenr-engine"
+version = "1.0.0"
+edition = "2021"
+description = "Local validation primitives for M-Screen R; not a clinical risk algorithm"
+license = "MIT"
+[lib]
+crate-type = ["cdylib", "rlib"]
+[dependencies]
+wasm-bindgen = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde-wasm-bindgen = "0.6"
+[dev-dependencies]
+wasm-bindgen-test = "0.3"

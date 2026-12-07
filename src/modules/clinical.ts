@@ -1,0 +1,7 @@
+import {z} from 'zod';
+export const measurementSchema=z.object({name:z.string().min(1),value:z.number().finite().positive(),unit:z.string().min(1),gestationalDays:z.number().int().min(1).max(300),measuredAt:z.string().min(1)});
+export function validateMeasurement(input:unknown){return measurementSchema.safeParse(input);}
+export interface MoMInput {marker:string; measuredValue:number; median:number; unit:string; gestationalDays:number; protocolVersion:string}
+export interface MoMResult {rawRatio:number; status:'unadjusted-intermediate-only'; label:'Unadjusted marker-to-median ratio'; warning:string}
+export function calculateMoM(input:MoMInput):MoMResult{const valid=measurementSchema.safeParse({name:input.marker,value:input.measuredValue,unit:input.unit,gestationalDays:input.gestationalDays,measuredAt:'provided'});if(!valid.success||!Number.isFinite(input.median)||input.median<=0)throw new Error('Invalid measurement or median.');if(!input.protocolVersion.trim())throw new Error('A reference dataset version is required.');return {rawRatio:input.measuredValue/input.median,status:'unadjusted-intermediate-only',label:'Unadjusted marker-to-median ratio',warning:'Intermediate calculation only. No maternal-factor correction, validated clinical MoM, likelihood ratio or risk estimate is produced.'};}
+export const clinicalStatus='CLINICAL RISK DISABLED — requires independently validated algorithms, reference datasets, correction models and local clinical governance.';
